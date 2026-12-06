@@ -1,0 +1,283 @@
+/* --- ESTILOS GENERALES --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #0a0a0a;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    overflow: hidden; /* Evita scroll */
+}
+
+.oculto {
+    display: none !important;
+}
+
+/* --- PANTALLA 1: FALSO ARCHIVO --- */
+.pantalla-archivo {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #1a0010 0%, #000000 100%);
+    transition: opacity 0.5s ease;
+}
+
+.tarjeta-archivo {
+    background: #0f3d2e;
+    border: 1px solid #1a5c45;
+    border-radius: 15px;
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(0, 255, 136, 0.1);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.tarjeta-archivo:hover {
+    transform: scale(1.05);
+    box-shadow: 0 15px 40px rgba(0, 255, 136, 0.3);
+}
+
+.icono-html {
+    background: #d1d5db;
+    color: #333;
+    font-weight: bold;
+    font-size: 0.8rem;
+    padding: 10px 8px;
+    border-radius: 8px;
+}
+
+.info-archivo h3 {
+    color: #a7f3d0;
+    font-size: 1.1rem;
+    margin-bottom: 3px;
+}
+
+.info-archivo p {
+    color: #6ee7b7;
+    font-size: 0.8rem;
+}
+
+.flecha {
+    color: #6ee7b7;
+    font-size: 1.2rem;
+}
+
+.texto-toca {
+    color: #555;
+    margin-top: 20px;
+    font-size: 0.9rem;
+    animation: parpadeo-texto 2s infinite;
+}
+
+@keyframes parpadeo-texto {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+}
+
+/* --- PANTALLA 2: CONEJITOS --- */
+.pantalla-conejitos {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle, #3a0a1d 0%, #0a0a0a 100%);
+    opacity: 0;
+    animation: aparecer 1s forwards;
+}
+
+@keyframes aparecer {
+    to { opacity: 1; }
+}
+
+.love-scene {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.title {
+    color: white;
+    font-family: 'Georgia', serif;
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+    text-shadow: 0 0 15px rgba(255, 105, 180, 0.8);
+}
+
+.bunnies-container {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 15px;
+    width: 300px;
+    height: 200px;
+    margin-bottom: 50px;
+}
+
+.bunny {
+    position: relative;
+    width: 100px;
+    height: 150px;
+    animation: float 3s ease-in-out infinite;
+}
+
+.bunny-left { animation-delay: 0s; }
+.bunny-right { animation-delay: 0.5s; }
+
+.head {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 70px;
+    height: 65px;
+    background: #fff;
+    border-radius: 50%;
+    z-index: 2;
+}
+
+.ear {
+    position: absolute;
+    bottom: 90px;
+    width: 18px;
+    height: 60px;
+    background: #fff;
+    border-radius: 50% 50% 0 0;
+    z-index: 1;
+}
+
+.left-ear { left: 15px; transform: rotate(-15deg); }
+.right-ear { right: 15px; transform: rotate(15deg); }
+
+.bunny-right .ear { width: 16px; height: 50px; bottom: 85px; }
+
+.body {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 85px;
+    height: 75px;
+    background: #f0f0f0;
+    border-radius: 50% 50% 40% 40%;
+    z-index: 1;
+}
+
+.bunny-right .body { background: #fae8f3; }
+
+.eye {
+    position: absolute;
+    top: 25px;
+    width: 8px;
+    height: 8px;
+    background: #333;
+    border-radius: 50%;
+    animation: blink 4s infinite; 
+}
+
+.bunny-left .left-eye { left: 15px; }
+.bunny-left .right-eye { right: 15px; }
+.bunny-right .left-eye { left: 18px; }
+.bunny-right .right-eye { right: 18px; }
+
+.nose {
+    position: absolute;
+    top: 38px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 6px;
+    height: 4px;
+    background: #ffb6c1;
+    border-radius: 50%;
+}
+
+/* BRAZOS: Aquí se toman de la mano */
+.arm {
+    position: absolute;
+    bottom: 35px;
+    width: 25px;
+    height: 12px;
+    background: #fff;
+    border-radius: 10px;
+    z-index: 3;
+}
+
+.bunny-left .arm {
+    right: -10px; 
+    transform: rotate(15deg);
+}
+
+.bunny-right .arm {
+    left: -10px; 
+    transform: rotate(-15deg);
+    background: #fae8f3;
+}
+
+/* Corazón */
+.heart {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20px;
+    height: 20px;
+    background: #ff2a2a;
+    transform: rotate(45deg);
+    animation: heartbeat 1.5s infinite;
+    z-index: 4;
+}
+
+.heart::before, .heart::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: #ff2a2a;
+    border-radius: 50%;
+}
+
+.heart::before { top: -10px; left: 0; }
+.heart::after { top: 0; left: -10px; }
+
+/* Animaciones de los conejitos */
+@keyframes blink {
+    0%, 96%, 100% { transform: scaleY(1); }
+    98% { transform: scaleY(0.1); }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: translateX(-50%) rotate(45deg) scale(1); }
+    50% { transform: translateX(-50%) rotate(45deg) scale(1.2); }
+}
+
+/* Botón */
+.btn-love {
+    padding: 12px 40px;
+    font-size: 1rem;
+    font-weight: bold;
+    color: white;
+    background: #ff0055;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(255, 0, 85, 0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-love:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(255, 0, 85, 0.6);
+}
