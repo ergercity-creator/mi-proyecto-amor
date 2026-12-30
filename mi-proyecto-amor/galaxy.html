@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para ti ❤</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="galaxy.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <!-- Música de fondo -->
+  <audio id="musicaFondo" loop>
+    <source src="assets/musica.mp3" type="audio/mpeg">
+  </audio>
+
+  <div id="titulo"></div>
+
+  <!-- Contador abajo -->
+  <div id="contador">Cartas encontradas: 0 / 5</div>
+  <div id="pista">arrastra para girar · toca una imagen o el corazón</div>
+
+  <!-- Banner al encontrar las 5 cartas -->
+  <div id="banner-final" class="banner-final oculto">
+    <div class="banner-contenido">
+      <span>¡Encontraste las 5 cartas!</span>
+      <strong>❤️ Te amo ❤️</strong>
+    </div>
+  </div>
+
+  <!-- Carta superpuesta -->
+  <div id="carta-overlay" class="carta-overlay oculto">
+    <div class="carta-caja" id="carta-caja">
+      <div id="carta-corazones" class="carta-corazones"></div>
+      <button id="carta-cerrar" aria-label="Cerrar">✕</button>
+      <div class="carta-scroll">
+        <h2 id="carta-cabecera" class="carta-cabecera"></h2>
+        <p id="carta-sub" class="carta-sub">✦ Para ti ❤️ ✦</p>
+        <div id="carta-contenido" class="carta-contenido"></div>
+        <div class="carta-imagen-wrap">
+          <img id="carta-imagen" class="carta-imagen" alt="Recuerdo" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="galaxy.js"></script>
+</body>
+</html>
